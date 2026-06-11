@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MetaFit — Painel Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --navy2: #112236;
+      --blue: #1a3a5c;
+      --green: #3dd68c;
+      --green2: #2abf7a;
+      --red: #ff4d6d;
+      --white: #f4f8fb;
+      --gray: #8a9ab0;
+      --radius: 14px;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── LOGIN ── */
+    #tela-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .login-box {
+      background: var(--navy2);
+      border: 1px solid rgba(61,214,140,0.2);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-box .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.25rem;
+    }
+    .login-box .logo span { color: var(--green); }
+    .login-box p { color: var(--gray); font-size: 0.85rem; margin-bottom: 2rem; }
+
+    /* ── FORMS ── */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--green); color: var(--navy); width: 100%; justify-content: center; }
+    .btn-primary:hover { background: var(--green2); }
+
+    .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.78rem; }
+    .btn-danger { background: rgba(255,77,109,0.15); color: var(--red); border: 1px solid rgba(255,77,109,0.3); }
+    .btn-danger:hover { background: var(--red); color: white; }
+    .btn-edit { background: rgba(61,214,140,0.1); color: var(--green); border: 1px solid rgba(61,214,140,0.3); }
+    .btn-edit:hover { background: var(--green); color: var(--navy); }
+    .btn-add { background: var(--green); color: var(--navy); }
+    .btn-add:hover { background: var(--green2); }
+
+    #erro-login {
+      color: var(--red);
+      font-size: 0.82rem;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    /* ── PAINEL ── */
+    #painel { display: none; }
+
+    header {
+      background: var(--navy2);
+      border-bottom: 1px solid rgba(61,214,140,0.1);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+    header .logo span { color: var(--green); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-right span { color: var(--gray); font-size: 0.85rem; }
+
+    .btn-logout {
+      background: rgba(255,77,109,0.1);
+      border: 1px solid rgba(255,77,109,0.3);
+      color: var(--red);
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-logout:hover { background: var(--red); color: white; }
+
+    .container { padding: 2rem; }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 1rem;
+    }
+
+    .tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: none;
+      color: var(--gray);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab.active { background: var(--green); color: var(--navy); border-color: var(--green); }
+
+    /* ── SEÇÃO ── */
+    .secao { display: none; }
+    .secao.active { display: block; }
+
+    .secao-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .secao-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* ── TABELA ── */
+    .tabela {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--navy2);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .tabela th {
+      background: rgba(61,214,140,0.08);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .tabela td {
+      padding: 0.85rem 1rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+
+    .tabela tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .acoes { display: flex; gap: 0.5rem; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--navy2);
+      border: 1px solid rgba(61,214,140,0.2);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .btn-fechar {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: var(--white);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-fechar:hover { background: rgba(255,77,109,0.3); }
+
+    .modal-body { padding: 1.5rem; }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn-cancelar {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray);
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-salvar {
+      background: var(--green);
+      color: var(--navy);
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-salvar:hover { background: var(--green2); }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+    .badge-green { background: rgba(61,214,140,0.12); color: var(--green); }
+    .badge-blue { background: rgba(26,58,92,0.8); color: #7ab8f5; }
+  </style>
+</head>
+<body>
+
+<!-- ── TELA DE LOGIN ── -->
+<div id="tela-login">
+  <div class="login-box">
+    <div class="logo">META<span>FIT</span></div>
+    <p>Painel Administrativo</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="seu@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="login-senha" placeholder="••••••••"/>
+    </div>
+    <button class="btn btn-primary" onclick="fazerLogin()">Entrar</button>
+    <p id="erro-login">Email ou senha inválidos.</p>
+  </div>
+</div>
+
+<!-- ── PAINEL ── -->
+<div id="painel">
+  <header>
+    <div class="logo">META<span>FIT</span> <small style="font-size:0.7rem;color:var(--gray);font-weight:400">Admin</small></div>
+    <div class="header-right">
+      <span id="nome-admin"></span>
+      <button class="btn-logout" onclick="logout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="trocarTab('treinos', this)">💪 Treinos</button>
+      <button class="tab" onclick="trocarTab('videos', this)">🎥 Vídeos</button>
+      <button class="tab" onclick="trocarTab('suplementos', this)">💊 Suplementos</button>
+    </div>
+
+    <!-- TREINOS -->
+    <div class="secao active" id="secao-treinos">
+      <div class="secao-header">
+        <h2>Treinos</h2>
+        <button class="btn btn-add btn-sm" onclick="abrirModal('treino')">+ Adicionar</button>
+      </div>
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Ícone</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Nível</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-treinos"></tbody>
+      </table>
+    </div>
+
+    <!-- VÍDEOS -->
+    <div class="secao" id="secao-videos">
+      <div class="secao-header">
+        <h2>Vídeos</h2>
+        <button class="btn btn-add btn-sm" onclick="abrirModal('video')">+ Adicionar</button>
+      </div>
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Emoji</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoria</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-videos"></tbody>
+      </table>
+    </div>
+
+    <!-- SUPLEMENTOS -->
+    <div class="secao" id="secao-suplementos">
+      <div class="secao-header">
+        <h2>Suplementos</h2>
+        <button class="btn btn-add btn-sm" onclick="abrirModal('suplemento')">+ Adicionar</button>
+      </div>
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Ícone</th>
+            <th>Nome</th>
+            <th>Rating</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-suplementos"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL TREINO ── -->
+<div class="modal-overlay" id="modal-treino">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-treino-titulo">Novo Treino</h3>
+      <button class="btn-fechar" onclick="fecharModal('treino')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="treino-id"/>
+      <div class="form-group"><label>Ícone (emoji)</label><input type="text" id="treino-icone" placeholder="💪"/></div>
+      <div class="form-group"><label>Nome</label><input type="text" id="treino-nome" placeholder="Nome do treino"/></div>
+      <div class="form-group"><label>Descrição</label><textarea id="treino-descricao" placeholder="Descrição do treino"></textarea></div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="treino-categoria">
+          <option value="casa">Casa</option>
+          <option value="academia">Academia</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nível</label>
+        <select id="treino-nivel">
+          <option value="iniciante">Iniciante</option>
+          <option value="avancado">Avançado</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancelar" onclick="fecharModal('treino')">Cancelar</button>
+      <button class="btn-salvar" onclick="salvarTreino()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL VÍDEO ── -->
+<div class="modal-overlay" id="modal-video">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-video-titulo">Novo Vídeo</h3>
+      <button class="btn-fechar" onclick="fecharModal('video')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="video-id"/>
+      <div class="form-group"><label>Emoji</label><input type="text" id="video-emoji" placeholder="🏋️"/></div>
+      <div class="form-group"><label>Título</label><input type="text" id="video-titulo" placeholder="Título do vídeo"/></div>
+      <div class="form-group"><label>Descrição</label><textarea id="video-descricao" placeholder="Descrição do vídeo"></textarea></div>
+      <div class="form-group"><label>Autor</label><input type="text" id="video-autor" placeholder="Nome do autor"/></div>
+      <div class="form-group"><label>YouTube ID</label><input type="text" id="video-youtube" placeholder="Ex: K7e3O30AKEs"/></div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="video-categoria">
+          <option value="casa">Casa</option>
+          <option value="academia">Academia</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancelar" onclick="fecharModal('video')">Cancelar</button>
+      <button class="btn-salvar" onclick="salvarVideo()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL SUPLEMENTO ── -->
+<div class="modal-overlay" id="modal-suplemento">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-suplemento-titulo">Novo Suplemento</h3>
+      <button class="btn-fechar" onclick="fecharModal('suplemento')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="suplemento-id"/>
+      <div class="form-group"><label>Ícone (emoji)</label><input type="text" id="suplemento-icone" placeholder="🥛"/></div>
+      <div class="form-group"><label>Nome</label><input type="text" id="suplemento-nome" placeholder="Nome do suplemento"/></div>
+      <div class="form-group"><label>Descrição curta</label><textarea id="suplemento-descricao" placeholder="Descrição curta"></textarea></div>
+      <div class="form-group">
+        <label>Rating (1 a 5)</label>
+        <select id="suplemento-rating">
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★☆</option>
+          <option value="3">★★★☆☆</option>
+          <option value="2">★★☆☆☆</option>
+          <option value="1">★☆☆☆☆</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Conteúdo do guia (HTML)</label><textarea id="suplemento-conteudo" style="min-height:150px" placeholder="<h5>O que é?</h5><p>...</p>"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancelar" onclick="fecharModal('suplemento')">Cancelar</button>
+      <button class="btn-salvar" onclick="salvarSuplemento()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let token = localStorage.getItem('metafit_token');
+  let nomeUsuario = localStorage.getItem('metafit_nome');
+
+  if (token) mostrarPainel();
+
+  // ── AUTH ──
+  async function fazerLogin() {
+    const email = document.getElementById('login-email').value;
+    const senha = document.getElementById('login-senha').value;
+
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, senha })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok || !data.usuario.admin) {
+      document.getElementById('erro-login').style.display = 'block';
+      return;
+    }
+
+    token = data.token;
+    nomeUsuario = data.usuario.nome;
+    localStorage.setItem('metafit_token', token);
+    localStorage.setItem('metafit_nome', nomeUsuario);
+    mostrarPainel();
+  }
+
+  function mostrarPainel() {
+    document.getElementById('tela-login').style.display = 'none';
+    document.getElementById('painel').style.display = 'block';
+    document.getElementById('nome-admin').innerText = nomeUsuario;
+    carregarTreinos();
+    carregarVideos();
+    carregarSupl();
+  }
+
+  function logout() {
+    localStorage.removeItem('metafit_token');
+    localStorage.removeItem('metafit_nome');
+    location.reload();
+  }
+
+  // ── TABS ──
+  function trocarTab(nome, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.secao').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('secao-' + nome).classList.add('active');
+  }
+
+  // ── TREINOS ──
+  async function carregarTreinos() {
+    const res = await fetch('/api/treinos');
+    const treinos = await res.json();
+    const tbody = document.getElementById('tabela-treinos');
+    tbody.innerHTML = '';
+    treinos.forEach(t => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${t.icone}</td>
+          <td>${t.nome}</td>
+          <td><span class="badge badge-green">${t.categoria}</span></td>
+          <td><span class="badge badge-blue">${t.nivel}</span></td>
+          <td>
+            <div class="acoes">
+              <button class="btn btn-edit btn-sm" onclick="editarTreino(${t.id})">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deletarTreino(${t.id})">Deletar</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  function abrirModal(tipo) {
+    document.getElementById(`modal-${tipo}-titulo`).innerText = `Novo ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}`;
+    document.getElementById(`modal-${tipo}`).classList.add('active');
+  }
+
+  function fecharModal(tipo) {
+    document.getElementById(`modal-${tipo}`).classList.remove('active');
+    limparModal(tipo);
+  }
+
+  function limparModal(tipo) {
+    if (tipo === 'treino') {
+      document.getElementById('treino-id').value = '';
+      document.getElementById('treino-icone').value = '';
+      document.getElementById('treino-nome').value = '';
+      document.getElementById('treino-descricao').value = '';
+    } else if (tipo === 'video') {
+      document.getElementById('video-id').value = '';
+      document.getElementById('video-emoji').value = '';
+      document.getElementById('video-titulo').value = '';
+      document.getElementById('video-descricao').value = '';
+      document.getElementById('video-autor').value = '';
+      document.getElementById('video-youtube').value = '';
+    } else if (tipo === 'suplemento') {
+      document.getElementById('suplemento-id').value = '';
+      document.getElementById('suplemento-icone').value = '';
+      document.getElementById('suplemento-nome').value = '';
+      document.getElementById('suplemento-descricao').value = '';
+      document.getElementById('suplemento-conteudo').value = '';
+    }
+  }
+
+  async function editarTreino(id) {
+    const res = await fetch(`/api/treinos/${id}`);
+    const t = await res.json();
+    document.getElementById('modal-treino-titulo').innerText = 'Editar Treino';
+    document.getElementById('treino-id').value = t.id;
+    document.getElementById('treino-icone').value = t.icone;
+    document.getElementById('treino-nome').value = t.nome;
+    document.getElementById('treino-descricao').value = t.descricao;
+    document.getElementById('treino-categoria').value = t.categoria;
+    document.getElementById('treino-nivel').value = t.nivel;
+    document.getElementById('modal-treino').classList.add('active');
+  }
+
+  async function salvarTreino() {
+    const id = document.getElementById('treino-id').value;
+    const dados = {
+      icone: document.getElementById('treino-icone').value,
+      nome: document.getElementById('treino-nome').value,
+      descricao: document.getElementById('treino-descricao').value,
+      categoria: document.getElementById('treino-categoria').value,
+      nivel: document.getElementById('treino-nivel').value,
+    };
+
+    const url = id ? `/api/treinos/${id}` : '/api/treinos';
+    const method = id ? 'PUT' : 'POST';
+
+    await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(dados)
+    });
+
+    fecharModal('treino');
+    carregarTreinos();
+  }
+
+  async function deletarTreino(id) {
+    if (!confirm('Deletar este treino?')) return;
+    await fetch(`/api/treinos/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    carregarTreinos();
+  }
+
+  // ── VÍDEOS ──
+  async function carregarVideos() {
+    const res = await fetch('/api/videos');
+    const videos = await res.json();
+    const tbody = document.getElementById('tabela-videos');
+    tbody.innerHTML = '';
+    videos.forEach(v => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${v.emoji}</td>
+          <td>${v.titulo}</td>
+          <td>${v.autor}</td>
+          <td><span class="badge badge-green">${v.categoria}</span></td>
+          <td>
+            <div class="acoes">
+              <button class="btn btn-edit btn-sm" onclick="editarVideo(${v.id})">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deletarVideo(${v.id})">Deletar</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  async function editarVideo(id) {
+    const res = await fetch(`/api/videos/${id}`);
+    const v = await res.json();
+    document.getElementById('modal-video-titulo').innerText = 'Editar Vídeo';
+    document.getElementById('video-id').value = v.id;
+    document.getElementById('video-emoji').value = v.emoji;
+    document.getElementById('video-titulo').value = v.titulo;
+    document.getElementById('video-descricao').value = v.descricao;
+    document.getElementById('video-autor').value = v.autor;
+    document.getElementById('video-youtube').value = v.youtube_id;
+    document.getElementById('video-categoria').value = v.categoria;
+    document.getElementById('modal-video').classList.add('active');
+  }
+
+  async function salvarVideo() {
+    const id = document.getElementById('video-id').value;
+    const dados = {
+      emoji: document.getElementById('video-emoji').value,
+      titulo: document.getElementById('video-titulo').value,
+      descricao: document.getElementById('video-descricao').value,
+      autor: document.getElementById('video-autor').value,
+      youtube_id: document.getElementById('video-youtube').value,
+      categoria: document.getElementById('video-categoria').value,
+    };
+
+    const url = id ? `/api/videos/${id}` : '/api/videos';
+    const method = id ? 'PUT' : 'POST';
+
+    await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(dados)
+    });
+
+    fecharModal('video');
+    carregarVideos();
+  }
+
+  async function deletarVideo(id) {
+    if (!confirm('Deletar este vídeo?')) return;
+    await fetch(`/api/videos/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    carregarVideos();
+  }
+
+  // ── SUPLEMENTOS ──
+  async function carregarSupl() {
+    const res = await fetch('/api/suplementos');
+    const suplementos = await res.json();
+    const tbody = document.getElementById('tabela-suplementos');
+    tbody.innerHTML = '';
+    suplementos.forEach(s => {
+      const estrelas = '★'.repeat(s.rating) + '☆'.repeat(5 - s.rating);
+      tbody.innerHTML += `
+        <tr>
+          <td>${s.icone}</td>
+          <td>${s.nome}</td>
+          <td style="color:var(--green)">${estrelas}</td>
+          <td>
+            <div class="acoes">
+              <button class="btn btn-edit btn-sm" onclick="editarSupl(${s.id})">Editar</button>
+              <button class="btn btn-danger btn-sm" onclick="deletarSupl(${s.id})">Deletar</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  async function editarSupl(id) {
+    const res = await fetch(`/api/suplementos/${id}`);
+    const s = await res.json();
+    document.getElementById('modal-suplemento-titulo').innerText = 'Editar Suplemento';
+    document.getElementById('suplemento-id').value = s.id;
+    document.getElementById('suplemento-icone').value = s.icone;
+    document.getElementById('suplemento-nome').value = s.nome;
+    document.getElementById('suplemento-descricao').value = s.descricao;
+    document.getElementById('suplemento-rating').value = s.rating;
+    document.getElementById('suplemento-conteudo').value = s.conteudo;
+    document.getElementById('modal-suplemento').classList.add('active');
+  }
+
+  async function salvarSuplemento() {
+    const id = document.getElementById('suplemento-id').value;
+    const dados = {
+      icone: document.getElementById('suplemento-icone').value,
+      nome: document.getElementById('suplemento-nome').value,
+      descricao: document.getElementById('suplemento-descricao').value,
+      rating: parseInt(document.getElementById('suplemento-rating').value),
+      conteudo: document.getElementById('suplemento-conteudo').value,
+    };
+
+    const url = id ? `/api/suplementos/${id}` : '/api/suplementos';
+    const method = id ? 'PUT' : 'POST';
+
+    await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify(dados)
+    });
+
+    fecharModal('suplemento');
+    carregarSupl();
+  }
+
+  async function deletarSupl(id) {
+    if (!confirm('Deletar este suplemento?')) return;
+    await fetch(`/api/suplementos/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    carregarSupl();
+  }
+</script>
+</body>
+</html>

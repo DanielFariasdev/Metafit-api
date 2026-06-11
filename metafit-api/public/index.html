@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MetaFit — Evolução em Movimento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav>
+  <div class="logo">META<span>FIT</span></div>
+  <ul class="nav-links">
+    <li><a href="#treinos">Treinos</a></li>
+    <li><a href="#videos">Vídeos</a></li>
+    <li><a href="#suplementos">Suplementos</a></li>
+    <li><a href="#comecar" class="nav-cta">Começar agora</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Evolução em Movimento</div>
+    <h1>
+      Transforme seu
+      <span class="highlight">corpo e mente</span>
+    </h1>
+    <p>Treinos em casa, na academia e guia completo de suplementação para você alcançar seus objetivos com consistência e ciência.</p>
+    <div class="hero-btns">
+      <a href="#treinos" class="btn btn-primary">Ver treinos ↓</a>
+      <a href="#videos" class="btn btn-outline">Assistir vídeos</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="num">50<span>+</span></div>
+        <label>Treinos</label>
+      </div>
+      <div class="stat-item">
+        <div class="num">100<span>%</span></div>
+        <label>Gratuito</label>
+      </div>
+      <div class="stat-item">
+        <div class="num">3<span>k+</span></div>
+        <label>Alunos</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-tag">O que você encontra</div>
+  <h2 class="section-title">Tudo que você precisa<br>para evoluir</h2>
+  <p class="section-sub">Do iniciante ao avançado — treinos, vídeos e suplementos selecionados para o seu objetivo.</p>
+
+  <div class="cards-grid reveal">
+    <a href="#treinos" class="card">
+      <div class="card-thumb casa">🏠</div>
+      <div class="card-body">
+        <div class="card-tag">Sem equipamento</div>
+        <h3>Treino em Casa</h3>
+        <p>Rotinas completas usando apenas o peso do corpo. Sem desculpas, sem equipamentos.</p>
+        <div class="card-link">Ver treinos →</div>
+      </div>
+    </a>
+    <a href="#treinos" class="card">
+      <div class="card-thumb academia">🏋️</div>
+      <div class="card-body">
+        <div class="card-tag">Com equipamento</div>
+        <h3>Treino na Academia</h3>
+        <p>Programas de musculação para hipertrofia, força e definição com foco em resultados reais.</p>
+        <div class="card-link">Ver treinos →</div>
+      </div>
+    </a>
+    <a href="#suplementos" class="card">
+      <div class="card-thumb suplementos">💊</div>
+      <div class="card-body">
+        <div class="card-tag">Guia completo</div>
+        <h3>Suplementação</h3>
+        <p>O que funciona, o que não funciona e como usar cada suplemento da forma certa.</p>
+        <div class="card-link">Ver guia →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section treinos-section" id="treinos">
+  <div class="section-tag">Programas de treino</div>
+  <h2 class="section-title">Escolha seu treino</h2>
+  <p class="section-sub">Filtrado por local e nível de experiência.</p>
+
+  <div class="treino-tabs">
+    <button class="treino-tab active" onclick="filtrarTreinos('todos', event)">Todos</button>
+    <button class="treino-tab" onclick="filtrarTreinos('casa', event)">🏠 Em Casa</button>
+    <button class="treino-tab" onclick="filtrarTreinos('academia', event)">🏋️ Academia</button>
+    <button class="treino-tab" onclick="filtrarTreinos('iniciante', event)">Iniciante</button>
+    <button class="treino-tab" onclick="filtrarTreinos('avancado', event)">Avançado</button>
+  </div>
+
+  <div class="treinos-grid reveal" id="treinos-grid">
+    <div class="treino-card" data-cat="casa iniciante">
+      <div class="treino-icon">💪</div>
+      <div class="treino-info">
+        <h4>Treino Full Body</h4>
+        <p>Treino completo para o corpo todo sem equipamento, 3x por semana.</p>
+        <div class="treino-meta">
+          <span class="badge badge-green">Casa</span>
+          <span class="badge badge-blue">Iniciante</span>
+        </div>
+      </div>
+    </div>
+    <div class="treino-card" data-cat="casa avancado">
+      <div class="treino-icon">🔥</div>
+      <div class="treino-info">
+        <h4>HIIT 20 min</h4>
+        <p>Alta intensidade para queima de gordura e condicionamento cardiovascular.</p>
+        <div class="treino-meta">
+          <span class="badge badge-green">Casa</span>
+          <span class="badge badge-blue">Avançado</span>
+        </div>
+      </div>
+    </div>
+    <div class="treino-card" data-cat="casa iniciante">
+      <div class="treino-icon">🧘</div>
+      <div class="treino-info">
+        <h4>Mobilidade e Core</h4>
+        <p>Fortalecimento do core e mobilidade articular para prevenir lesões.</p>
+        <div class="treino-meta">
+          <span class="badge badge-green">Casa</span>
+          <span class="badge badge-blue">Iniciante</span>
+        </div>
+      </div>
+    </div>
+    <div class="treino-card" data-cat="academia iniciante">
+      <div class="treino-icon">🏋️</div>
+      <div class="treino-info">
+        <h4>ABC — Hipertrofia</h4>
+        <p>Divisão clássica A/B/C para ganho de massa muscular. Ideal para iniciantes.</p>
+        <div class="treino-meta">
+          <span class="badge badge-green">Academia</span>
+          <span class="badge badge-blue">Iniciante</span>
+        </div>
+      </div>
+    </div>
+    <div class="treino-card" data-cat="academia avancado">
+      <div class="treino-icon">⚡</div>
+      <div class="treino-info">
+        <h4>Push Pull Legs</h4>
+        <p>Protocolo avançado 6x por semana para maximizar hipertrofia e força.</p>
+        <div class="treino-meta">
+          <span class="badge badge-green">Academia</span>
+          <span class="badge badge-blue">Avançado</span>
+        </div>
+      </div>
+    </div>
+    <div class="treino-card" data-cat="academia avancado">
+      <div class="treino-icon">🎯</div>
+      <div class="treino-info">
+        <h4>Força — 5x5</h4>
+        <p>Programa de força baseado nos movimentos compostos fundamentais.</p>
+        <div class="treino-meta">
+          <span class="badge badge-green">Academia</span>
+          <span class="badge badge-blue">Avançado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="section-tag">Conteúdo em vídeo</div>
+  <h2 class="section-title">Aprenda na prática</h2>
+  <p class="section-sub">Vídeos com técnica, execution e dicas de especialistas.</p>
+
+  <div class="videos-grid reveal">
+    <div class="video-card" onclick="abrirVideo('K7e3O30AKEs', 'Como Montar um Treino ABC Perfeito', 'Laércio Refundini')">
+      <div class="video-thumb"><span class="emoji">🏋️</span></div>
+      <div class="video-body">
+        <h4>Treino ABC Perfeito</h4>
+        <p>Laércio Refundini revela como montar a divisão ABC ideal para hipertrofia máxima.</p>
+        <div class="video-meta">
+          <span>▶ Laércio Refundini</span>
+          <span class="badge badge-green">Academia</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-card" onclick="abrirVideo('RLyWPZ9_wKQ', 'O Melhor Treino para Fazer em Casa', 'Laércio Refundini')">
+      <div class="video-thumb"><span class="emoji">💪</span></div>
+      <div class="video-body">
+        <h4>Melhor Treino em Casa</h4>
+        <p>Laércio Refundini ensina o treino completo para fazer em casa sem equipamentos.</p>
+        <div class="video-meta">
+          <span>▶ Laércio Refundini</span>
+          <span class="badge badge-green">Casa</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-card" onclick="abrirVideo('p-9a0eNEACk', 'HIIT 20 min — 400 Calorias', 'Renan Gonçalves')">
+      <div class="video-thumb"><span class="emoji">🔥</span></div>
+      <div class="video-body">
+        <h4>HIIT 20min — 400 Calorias</h4>
+        <p>Cardio HIIT intenso do Renan Gonçalves para queimar gordura em casa sem equipamento.</p>
+        <div class="video-meta">
+          <span>▶ Renan Gonçalves</span>
+          <span class="badge badge-green">Casa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section treinos-section" id="suplementos">
+  <div class="section-tag">Guia de suplementação</div>
+  <h2 class="section-title">O que realmente funciona</h2>
+  <p class="section-sub">Evidências científicas sobre os principais suplementos do mercado.</p>
+
+  <div class="suplementos-grid reveal">
+    <div class="suplemento-card">
+      <div class="suplemento-icon">🥛</div>
+      <h4>Whey Protein</h4>
+      <p>O suplemento mais estudado e eficaz para síntese proteica e recuperação muscular.</p>
+      <div class="suplemento-rating">★★★★★</div>
+      <a class="btn-suplemento" onclick="abrirSuplemento('whey')">Ver guia</a>
+    </div>
+    <div class="suplemento-card">
+      <div class="suplemento-icon">⚡</div>
+      <h4>Creatina</h4>
+      <p>Aumenta força, volume muscular e performance em treinos de alta intensidade.</p>
+      <div class="suplemento-rating">★★★★★</div>
+      <a class="btn-suplemento" onclick="abrirSuplemento('creatina')">Ver guia</a>
+    </div>
+    <div class="suplemento-card">
+      <div class="suplemento-icon">☕</div>
+      <h4>Cafeína</h4>
+      <p>Melhora foco, disposição e performance durante o treino com segurança.</p>
+      <div class="suplemento-rating">★★★★☆</div>
+      <a class="btn-suplemento" onclick="abrirSuplemento('cafeina')">Ver guia</a>
+    </div>
+    <div class="suplemento-card">
+      <div class="suplemento-icon">🌿</div>
+      <h4>Ômega 3</h4>
+      <p>Anti-inflamatório natural, melhora recuperação e saúde cardiovascular.</p>
+      <div class="suplemento-rating">★★★★☆</div>
+      <a class="btn-suplemento" onclick="abrirSuplemento('omega')">Ver guia</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="comecar">
+  <h2>Pronto para evoluir?</h2>
+  <p>Comece hoje mesmo. Gratuito, sem cadastro, sem desculpas.</p>
+  <a href="#treinos" class="btn btn-primary" style="font-size:1.1rem; padding: 1rem 2.5rem;">Escolher meu treino →</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">META<span>FIT</span></span>
+      <p>Evolução em movimento. Conteúdo gratuito sobre treino, saúde e suplementação baseado em ciência.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Treinos</h5>
+      <ul>
+        <li><a href="#">Treino em Casa</a></li>
+        <li><a href="#">Treino na Academia</a></li>
+        <li><a href="#">HIIT</a></li>
+        <li><a href="#">Para Iniciantes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Conteúdo</h5>
+      <ul>
+        <li><a href="#">Vídeos</a></li>
+        <li><a href="#">Suplementação</a></li>
+        <li><a href="#">Nutrição</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>MetaFit</h5>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Contato</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 <span>MetaFit</span>. Todos os direitos reservados.</span>
+    <span>Feito com <span>♥</span> e JavaScript</span>
+  </div>
+</footer>
+
+<!-- Modal Vídeo -->
+<div class="video-overlay" id="video-overlay" onclick="fecharVideo(event)">
+  <div class="video-popup" id="video-popup">
+    <div class="video-popup-header">
+      <div>
+        <h4 id="popup-titulo">Vídeo</h4>
+        <span id="popup-autor">Autor</span>
+      </div>
+      <button class="btn-fechar" onclick="fecharVideo(event, true)">×</button>
+    </div>
+    <iframe id="video-iframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- Modal Suplementos -->
+<div class="info-overlay" id="suplemento-overlay" onclick="fecharSuplemento(event)">
+  <div class="info-popup">
+    <div class="info-popup-header">
+      <h3 id="sup-titulo">Nome do Suplemento</h3>
+      <button class="btn-fechar" onclick="fecharSuplemento(event, true)">×</button>
+    </div>
+    <div class="info-popup-body" id="sup-conteudo"></div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
